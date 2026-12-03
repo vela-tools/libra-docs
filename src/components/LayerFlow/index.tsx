@@ -20,6 +20,11 @@ interface Layer {
 // from, and the enforcement tag marks the block that narrows under the
 // decision. The refusal chips name the only answers a caller can get that are
 // not a narrowed or filtered response.
+//
+// The rows are worded as 1.0.0-beta.1 documents them, and that version's page
+// renders them as they stand. A later version's page passes the rows it words
+// differently through `changes`, so no page changes when another version's
+// rows do.
 const layers: Layer[] = [
   {
     kind: 'wrapper',
@@ -235,10 +240,27 @@ const layers: Layer[] = [
   },
 ];
 
-export default function LayerFlow(): ReactNode {
+// What a version's page may reword in the row it names. The kind of node and
+// the order stay as they are, because they are the same in every version.
+type LayerChange = Pick<Layer, 'row'> &
+  Partial<Pick<Layer, 'name' | 'caption' | 'tag' | 'refuse'>>;
+
+interface LayerFlowProps {
+  // The rows this version words differently. A flat list, because
+  // docusaurus-plugin-llms removes a component tag from the markdown copies
+  // only while its attribute nests braces one level deep.
+  changes?: LayerChange[];
+}
+
+export default function LayerFlow({ changes = [] }: LayerFlowProps): ReactNode {
+  const rows: Layer[] = layers.map((layer) => ({
+    ...layer,
+    ...changes.find((change) => change.row === layer.row),
+  }));
+
   return (
     <ol className={styles.flow}>
-      {layers.map((layer) => (
+      {rows.map((layer) => (
         <li key={layer.row} className={`${styles.step} ${styles[layer.kind]}`}>
           <div className={styles.node}>
             <div className={styles.head}>
