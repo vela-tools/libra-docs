@@ -14,7 +14,7 @@ The workspace tests run with `cargo test --workspace`. Unit tests and property t
 
 The suite in `tests/integration` runs the real Libra binary against a real NGSI-LD context broker. It signs its own tokens with an issuer it starts itself, so no identity provider is needed. The proxy is not run in a container. It is spawned from the binary that cargo built, so no image sits between the binary and its tests, where the two could drift apart.
 
-The broker comes from [`tests/docker-compose.yaml`](https://github.com/vela-tools/libra/blob/main/tests/docker-compose.yaml), which pins Scorpio 6.0.1 and its database by digest, because the suite is sensitive to the broker's version. Bring it up, then name it with `LIBRA_INTEGRATION_BROKER`:
+The broker comes from [`tests/docker-compose.yaml`](https://github.com/vela-tools/libra/blob/v1.0.0-beta.2/tests/docker-compose.yaml), which pins Scorpio 6.0.1 and its database by digest, because the suite is sensitive to the broker's version. Bring it up, then name it with `LIBRA_INTEGRATION_BROKER`:
 
 ```sh
 docker compose --file tests/docker-compose.yaml up --detach --wait

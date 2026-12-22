@@ -192,13 +192,13 @@ const config: Config = {
         // exist here.
         docsDir: [
           {
-            path: 'versioned_docs/version-1.0.0-beta.2',
+            path: 'versioned_docs/version-1.0.0-beta.3',
             routeBasePath: 'docs',
           },
         ],
         title: 'Libra',
         description: tagline,
-        version: '1.0.0-beta.2',
+        version: '1.0.0-beta.3',
         rootContent: [
           'Libra is an open-source (EUPL-1.2) authentication and authorization proxy that sits in front of an NGSI-LD context broker.',
           'A caller authenticates with an API key Libra issues itself, or with a JWT from an identity provider you already run. Policies written in TOML decide by group, role, user, operation, tenant and resource, and an allowed decision can narrow the request to the entity types, attributes, scopes, and time windows the policy allows.',
@@ -276,8 +276,12 @@ const config: Config = {
           // them out of that contest; the matching sitemap exclusion below
           // stops the site advertising URLs it asks not to be indexed.
           versions: {
+            '1.0.0-beta.3': {
+              label: 'v1.0.0-beta.3',
+            },
             '1.0.0-beta.2': {
               label: 'v1.0.0-beta.2',
+              noIndex: true,
             },
             '1.0.0-beta.1': {
               label: 'v1.0.0-beta.1',
@@ -301,7 +305,7 @@ const config: Config = {
           // Archived versions are noIndex (see the versions map above), so
           // listing them here would ask a crawler to fetch what it is then told
           // to drop. Extend this when a version stops being the newest.
-          ignorePatterns: ['**/search', '**/tags/**', '**/docs/1.0.0-beta.1/**'],
+          ignorePatterns: ['**/search', '**/tags/**', '**/docs/1.0.0-beta.1/**', '**/docs/1.0.0-beta.2/**'],
         },
       } satisfies Preset.Options,
     ],

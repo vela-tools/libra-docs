@@ -4,7 +4,7 @@ import styles from './styles.module.css';
 
 type Kind = 'wrapper' | 'stage' | 'decision' | 'slot' | 'exit';
 
-interface Layer {
+export interface Layer {
   kind: Kind;
   row: number;
   name: string;
@@ -22,9 +22,10 @@ interface Layer {
 // not a narrowed or filtered response.
 //
 // The rows are worded as 1.0.0-beta.1 documents them, and that version's page
-// renders them as they stand. A later version's page passes the rows it words
-// differently through `changes`, so no page changes when another version's
-// rows do.
+// renders them as they stand. The page of 1.0.0-beta.2, which has the same rows,
+// passes the ones it words differently through `changes`. From 1.0.0-beta.3 the
+// rows themselves differ, so its page passes its own through `rows`. No page
+// changes when another version's rows do.
 const layers: Layer[] = [
   {
     kind: 'wrapper',
@@ -241,26 +242,32 @@ const layers: Layer[] = [
 ];
 
 // What a version's page may reword in the row it names. The kind of node and
-// the order stay as they are, because they are the same in every version.
+// the order stay as they are. A version where they differ passes `rows`.
 type LayerChange = Pick<Layer, 'row'> &
   Partial<Pick<Layer, 'name' | 'caption' | 'tag' | 'refuse'>>;
 
 interface LayerFlowProps {
+  // Every row of this version's path, for a version whose layers or their order
+  // differ from the ones above.
+  rows?: Layer[];
   // The rows this version words differently. A flat list, because
   // docusaurus-plugin-llms removes a component tag from the markdown copies
   // only while its attribute nests braces one level deep.
   changes?: LayerChange[];
 }
 
-export default function LayerFlow({ changes = [] }: LayerFlowProps): ReactNode {
-  const rows: Layer[] = layers.map((layer) => ({
+export default function LayerFlow({
+  rows = layers,
+  changes = [],
+}: LayerFlowProps): ReactNode {
+  const shown: Layer[] = rows.map((layer) => ({
     ...layer,
     ...changes.find((change) => change.row === layer.row),
   }));
 
   return (
     <ol className={styles.flow}>
-      {rows.map((layer) => (
+      {shown.map((layer) => (
         <li key={layer.row} className={`${styles.step} ${styles[layer.kind]}`}>
           <div className={styles.node}>
             <div className={styles.head}>
